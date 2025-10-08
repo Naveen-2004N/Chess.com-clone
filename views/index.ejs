@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Chess.com</title>
+    <style>
+        .chessboard{
+            display: grid;
+            grid-template-columns: repeat(8,minmax(0,1fr));
+            grid-template-rows: repeat(8,minmax(0,1fr));
+            width: 400px;
+            height: 400px;
+            transform: rotate(0deg);
+        }
+
+        .piece.white{
+            color: white;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,1));
+        }
+
+        .piece.black{
+            color: black;
+        }
+
+        .flipped{
+            transform: rotate(180deg);
+        }
+
+        .square{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .square.light{
+            background-color: #f0d9b5;
+        }
+
+        .square.dark{
+            background-color: #b58863;
+        }
+
+        .piece{
+            font-size: 36px;
+            cursor: pointer;
+        }
+
+        .piece.draggable{
+            cursor: grab;
+        }
+
+        .dragging{
+            opacity: 0.5;
+        }
+
+        .flipped .piece{
+            transform: rotate(180deg);
+        }
+
+        .promotion-modal{
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background-color: rgba(240, 217, 181, 0.95);
+            padding: 20px;
+            background-origin: 10px;
+            border: 2px solid #b58863;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            gap: 15px;
+        }
+        .promotion-choice{
+            font-size: 48px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+        .promotion-choice:hover{
+            transform: scale(1.15);
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="w-full h-screen bg-zinc-900 flex justify-center items-center">
+        <div class="chessboard w-96 h-96 bg-red-800"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="/scripts/chess_game.js">
+    </script>
+</body>
+
+</html>
