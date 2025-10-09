@@ -80,5 +80,4 @@ io.on("connection", function (uniquesocket) {
     })
 })
 
-// server.listen(PORT, () => debuger(`Server Started at PORT ${PORT}`))
-module.exports = app
+server.listen(PORT, () => debuger(`Server Started at PORT ${PORT}`))
