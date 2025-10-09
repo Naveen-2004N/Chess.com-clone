@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require("express")
 const socket = require("socket.io")
 const http = require("http")
@@ -9,7 +10,6 @@ const io = socket(server)
 const chess = new Chess()
 const debuger = require("debug")("development", "Success")
 const PORT = process.env.PORT || 3000
-require('dotenv').config()
 let players = {}
 let currentPlayer = "w"
 app.set("view engine", "ejs")
